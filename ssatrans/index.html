@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSA Trans Logistic — Bulk Item Transport in Hyderabad</title>
+  <meta name="description" content="SSA Trans Logistic: bulk item transport from Hyderabad. 8.5 ton capacity, hub to hub, all expenses covered. Book 2 days in advance.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+  <!-- Shared SVG art (truck, cargo, crane pattern) reused with <use> below -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="lat" width="54" height="64" patternUnits="userSpaceOnUse">
+        <path d="M0 0H54M0 64H54M3 0V64M51 0V64M3 0L51 64M51 0L3 64" stroke="#E5C158" stroke-width="2.4" fill="none"/>
+      </pattern>
+      <g id="truck-body">
+        <rect x="18" y="158" width="600" height="14" rx="3" fill="#0a0f1c"/>
+        <rect x="30" y="138" width="400" height="14" rx="2" fill="#1b2438" stroke="#2c3a58"/>
+        <path d="M436 158V72Q436 58 450 56L540 50Q558 50 568 66L604 116Q612 126 612 140V158Z" fill="#0E1525" stroke="#E5C158" stroke-width="1.6"/>
+        <path d="M456 68L534 64Q546 64 552 74L582 114H456Z" fill="#16213a" stroke="#2c3a58"/>
+        <path d="M436 124H612V134H436Z" fill="#E5C158"/>
+        <rect x="590" y="140" width="22" height="10" rx="2" fill="#E5C158"/>
+        <rect x="440" y="38" width="120" height="6" rx="3" fill="#1E293B"/>
+        <rect x="150" y="166" width="190" height="10" rx="3" fill="#05080f"/>
+        <g fill="#05080f" stroke="#E5C158" stroke-width="2.2">
+          <circle cx="96" cy="190" r="34"/><circle cx="176" cy="190" r="34"/><circle cx="516" cy="190" r="34"/>
+        </g>
+        <g fill="#1E293B" stroke="#94A3B8" stroke-width="1.4">
+          <circle cx="96" cy="190" r="14"/><circle cx="176" cy="190" r="14"/><circle cx="516" cy="190" r="14"/>
+        </g>
+      </g>
+      <g id="cargo-stack">
+        <g fill="#cbd5e1" stroke="#64748b" stroke-width="1.2">
+          <rect x="40" y="104" width="94" height="34" rx="2"/><rect x="136" y="104" width="94" height="34" rx="2"/><rect x="232" y="104" width="94" height="34" rx="2"/><rect x="328" y="104" width="94" height="34" rx="2"/>
+          <rect x="40" y="70" width="94" height="34" rx="2"/><rect x="136" y="70" width="94" height="34" rx="2"/><rect x="232" y="70" width="94" height="34" rx="2"/><rect x="328" y="70" width="94" height="34" rx="2"/>
+        </g>
+        <g stroke="#E5C158" stroke-width="3"><path d="M72 70V138M168 70V138M264 70V138M360 70V138"/></g>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="header">
+    <a href="index.html" class="logo" aria-label="SSA Trans Logistic home">
+      <i><svg viewBox="0 0 24 24"><path d="M3 17l9-11 9 11"/></svg></i>
+      <span>SSA Trans<small>Logistic</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#process">Process</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn" href="contact.html">Get a quote <span class="dot">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO: scroll-driven crane + truck (animation in js/main.js) -->
+  <div class="hero-wrap" id="heroWrap">
+    <div class="stage" id="stage">
+      <div class="glow"></div>
+      <div class="hero-title">
+        <h1>Bulk cargo, <span class="accent">moved right.</span><small>SSA Trans Logistic · Hyderabad</small></h1>
+      </div>
+
+      <div class="skyline" aria-hidden="true">
+        <svg viewBox="0 0 1600 300" preserveAspectRatio="none" fill="#E5C158" fill-opacity=".07">
+          <path d="M0 300V200h40v-40h50v60h30V120h60v100h40v-70h50v90h40V90h50v130h40v-60h60v80h50V130h50v90h40V70h40v150h60v-80h50v100h40V150h60v70h50V100h50v120h40v-50h60v80h60V120h50v100h40V160h50v140z"/>
+          <path d="M1010 20v200M1010 20h120M1010 20l-30 40" stroke="#E5C158" stroke-opacity=".12" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+      <div class="ground"></div>
+
+      <div class="crane" aria-hidden="true">
+        <svg viewBox="0 0 54 800" preserveAspectRatio="none">
+          <rect width="54" height="800" fill="url(#lat)" opacity=".85"/>
+          <rect x="-8" y="170" width="70" height="26" rx="3" fill="#0E1525" stroke="#E5C158"/>
+        </svg>
+      </div>
+
+      <div class="truck" id="truck">
+        <svg viewBox="0 0 640 230" role="img" aria-label="SSA Trans Logistic 8.5 ton truck">
+          <use href="#truck-body"/>
+          <g id="cargo"><use href="#cargo-stack"/></g>
+          <text x="48" y="156" font-family="Archivo,sans-serif" font-weight="800" font-size="10" fill="#E5C158" letter-spacing="2">SSA TRANS LOGISTIC</text>
+        </svg>
+      </div>
+
+      <div class="load" id="load" aria-hidden="true">
+        <div class="cable" id="cable"></div>
+        <svg viewBox="0 0 94 260">
+          <rect x="38" y="0" width="18" height="26" rx="4" fill="#0E1525" stroke="#E5C158" stroke-width="2"/>
+          <path d="M47 26v10" stroke="#94A3B8" stroke-width="3"/>
+          <path d="M47 38C38 38 38 52 47 52C55 52 55 44 51 42" stroke="#E5C158" stroke-width="4" fill="none"/>
+          <g stroke="#64748b" stroke-width="1.4"><path d="M47 54L4 226M47 54L34 226M47 54L60 226M47 54L90 226"/></g>
+          <g id="rigBlock">
+            <rect x="0" y="226" width="94" height="34" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <path d="M32 226V260M62 226V260" stroke="#E5C158" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Sliding info panel: 4 slides -->
+      <div class="panel" id="panel">
+        <div class="track-view">
+          <div class="track" id="track">
+
+            <div class="slide">
+              <svg class="diagram" viewBox="0 0 340 170" fill="none" stroke="#94A3B8" stroke-width="1" aria-hidden="true">
+                <path d="M30 40h240l40 30v70H70L30 110z" stroke="#E5C158" stroke-width="1.4"/>
+                <path d="M30 40l40 30h240M70 70v70M30 40v70"/><path d="M30 110L70 140"/>
+                <path d="M70 156h240M70 150v12M310 150v12"/>
+                <text x="170" y="168" fill="#94A3B8" stroke="none" font-size="10">Hyderabad ⇄ hub</text>
+                <path d="M326 70v70M320 70h12M320 140h12"/>
+                <text x="300" y="108" fill="#E5C158" stroke="none" font-size="11" font-weight="700">8.5 T</text>
+              </svg>
+              <div>
+                <h2>We move the bulk cargo that <span class="accent">keeps business</span> running.</h2>
+                <p>From Hyderabad to hubs across the map, SSA Trans Logistic delivers heavy, bulky loads on time — with every expense covered.</p>
+                <div class="links">
+                  <a class="link-arrow" href="#services">Services →</a>
+                  <a class="link-arrow" href="#fleet">Our fleet →</a>
+                  <a class="link-arrow" href="#process">Process →</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide">
+              <h2 class="narrow">Three promises. <span class="accent">One fleet.</span></h2>
+              <div class="cards">
+                <div class="card light">
+                  <svg viewBox="0 0 24 24"><path d="M3 17l5-9 4 6 3-4 6 7z"/></svg>
+                  <div><b>Bulk loads</b><span>Up to 8.5 tons per trip, secured and balanced.</span></div>
+                </div>
+                <div class="card">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>
+                  <div><b>Hub to hub</b><span>Scheduled runs between your hubs, on time.</span></div>
+                </div>
+                <div class="card gold">
+                  <svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"/></svg>
+                  <div><b>All expenses covered</b><span>Fuel, tolls and driver — no hidden charges.</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-intro">
+                <div class="rule"></div>
+                <h2>Proudly moving Hyderabad's <span class="accent">heavy freight.</span></h2>
+              </div>
+              <div class="chart">
+                <small>Price drivers</small>
+                <div class="bars"><i style="height:25%"></i><i style="height:40%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:100%"></i></div>
+                <small>Distance × Weight</small>
+              </div>
+              <div class="stats">
+                <div class="stat"><strong data-count="8.5">0</strong><sup>T</sup><small>Ton capacity</small></div>
+                <div class="stat"><strong data-count="2">0</strong><sup>d</sup><small>Min. advance booking</small></div>
+                <div class="stat"><strong data-count="100">0</strong><sup>%</sup><small>Expenses covered</small></div>
+              </div>
+            </div>
+
+            <div class="slide cta-slide">
+              <div class="route">
+                <small>Route</small>
+                <svg viewBox="0 0 220 80" fill="none">
+                  <path d="M20 20C80 20 100 60 190 62" stroke="#E5C158" stroke-width="1.6"/>
+                  <circle cx="20" cy="20" r="4" fill="#E5C158"/><circle cx="190" cy="62" r="4" fill="#E5C158"/>
+                  <text x="28" y="14" font-size="10" fill="#F8FAFC">Hyderabad</text>
+                  <text x="140" y="78" font-size="10" fill="#94A3B8">Your hub</text>
+                </svg>
+                <small>Price by distance &amp; weight</small>
+              </div>
+              <div>
+                <h2>Got bulk cargo <span class="accent">to move?</span></h2>
+                <p>Book at least 2 days before.</p>
+                <a class="btn" href="contact.html">Get a quote <span class="dot">→</span></a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- Marquee text is listed twice so the loop is seamless -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-inner">
+            <span>Bulk items</span><span>Hub to hub</span><span>8.5 ton</span><span>Hyderabad</span><span>All expenses covered</span>
+            <span>Bulk items</span><span>Hub to hub</span><span>8.5 ton</span><span>Hyderabad</span><span>All expenses covered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Heavy loads. <span class="accent">Handled end to end.</span></h2>
+      <p>We specialise in bulk item transport out of Hyderabad, serving businesses that move goods from hub to hub.</p>
+    </div>
+    <div class="grid-3">
+      <div class="panel-card reveal" style="--d:.05s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-9 4 6 3-4 6 7z"/></svg></div>
+        <h3>Bulk item transport</h3>
+        <p>Large and heavy consignments moved safely in a single trip with up to 8.5 tons capacity.</p>
+      </div>
+      <div class="panel-card reveal" style="--d:.15s">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>Hub to hub clients</h3>
+        <p>Reliable scheduled movement between your hubs and warehouses for business customers.</p>
+      </div>
+      <div class="panel-card reveal" style="--d:.25s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"/></svg></div>
+        <h3>All expenses covered</h3>
+        <p>Fuel, tolls, driver and handling are included in your quote — no surprises at delivery.</p>
+      </div>
+    </div>
+    <div class="facts reveal scale">
+      <div class="fact"><b>Hyderabad</b><span>Base location</span></div>
+      <div class="fact"><b>8.5 Ton</b><span>Vehicle capacity</span></div>
+      <div class="fact"><b>2 Days</b><span>Minimum advance booking</span></div>
+      <div class="fact"><b>Hub → Hub</b><span>Client type</span></div>
+    </div>
+  </section>
+
+  <!-- FLEET: photos go in assets/vehicles/ (truck-1.jpg … truck-5.jpg). Missing photos fall back to the drawing. -->
+  <section id="fleet">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our fleet</span>
+      <h2>Built for <span class="accent">8.5 tons.</span></h2>
+    </div>
+    <div class="fleet-grid">
+      <div class="vehicle reveal left">
+        <div class="vehicle-img">
+          <svg viewBox="0 0 640 230"><use href="#truck-body"/><use href="#cargo-stack"/></svg>
+          <em>Add photo: assets/vehicles/truck-1.jpg</em>
+          <img src="assets/vehicles/truck-1.jpg" alt="SSA Trans Logistic truck" onerror="this.remove()">
+        </div>
+        <div class="vehicle-body">
+          <h3>Bulk carrier — 8.5 Ton</h3>
+          <div class="spec">
+            <div><small>Vehicle number</small><b>TS 00 XX 0000</b></div>
+            <div><small>Capacity</small><b>8.5 Ton</b></div>
+            <div><small>Base</small><b>Hyderabad</b></div>
+            <div><small>Service</small><b>Hub to hub</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="thumbs reveal right">
+        <div class="vehicle-img">
+          <svg viewBox="0 0 640 230"><use href="#truck-body"/></svg>
+          <em>truck-2.jpg</em>
+          <img src="assets/vehicles/truck-2.jpg" alt="Vehicle side view" onerror="this.remove()">
+        </div>
+        <div class="vehicle-img">
+          <svg viewBox="0 0 640 230"><use href="#truck-body"/></svg>
+          <em>truck-3.jpg</em>
+          <img src="assets/vehicles/truck-3.jpg" alt="Vehicle loaded" onerror="this.remove()">
+        </div>
+        <div class="vehicle-img">
+          <svg viewBox="0 0 640 230"><use href="#truck-body"/></svg>
+          <em>truck-4.jpg</em>
+          <img src="assets/vehicles/truck-4.jpg" alt="Vehicle cabin" onerror="this.remove()">
+        </div>
+        <div class="vehicle-img">
+          <svg viewBox="0 0 640 230"><use href="#truck-body"/></svg>
+          <em>truck-5.jpg</em>
+          <img src="assets/vehicles/truck-5.jpg" alt="Vehicle rear" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Four steps. <span class="accent">Zero hassle.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal" style="--d:.05s"><h3>Book 2 days ahead</h3><p>Send us your load details at least 2 days before pickup.</p></div>
+      <div class="step reveal" style="--d:.15s"><h3>Get your quote</h3><p>Price depends on distance and weight — we reply with a clear figure.</p></div>
+      <div class="step reveal" style="--d:.25s"><h3>Pickup &amp; transport</h3><p>Our 8.5 ton vehicle collects and runs hub to hub.</p></div>
+      <div class="step reveal" style="--d:.35s"><h3>Delivered</h3><p>All expenses covered — nothing extra to pay on arrival.</p></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section>
+    <div class="price-band reveal scale">
+      <div>
+        <span class="eyebrow">Pricing</span>
+        <h2>Fair price, <span class="accent">based on your load.</span></h2>
+        <p>Every shipment is different. Your price depends on the distance travelled and the weight of your cargo — and it already includes all expenses.</p>
+      </div>
+      <div class="formula"><span>Distance</span>+<span>Weight</span>=<span class="g">Your price</span></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-band">
+    <span class="eyebrow reveal">Let's move</span>
+    <h2 class="reveal">Got something <span class="accent">heavy</span> to move?</h2>
+    <a class="btn reveal" href="contact.html" style="--d:.15s">Send your query <span class="dot">→</span></a>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <a href="index.html" class="logo">
+          <i><svg viewBox="0 0 24 24"><path d="M3 17l9-11 9 11"/></svg></i>
+          <span>SSA Trans<small>Logistic</small></span>
+        </a>
+        <p>Bulk item transport from Hyderabad. Hub to hub. All expenses covered.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#fleet">Fleet</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Details</h4>
+        <ul>
+          <li>Hyderabad, Telangana</li>
+          <li>Capacity: 8.5 Ton</li>
+          <li>Book 2 days in advance</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="yr"></span> SSA Trans Logistic. All rights reserved.</span>
+      <span>Price depends on distance &amp; weight.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

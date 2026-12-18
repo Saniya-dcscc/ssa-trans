@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — SSA Trans Logistic</title>
+  <meta name="description" content="Send your transport query to SSA Trans Logistic, Hyderabad. Book 2 days in advance.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+  <header class="site-header" id="header">
+    <a href="index.html" class="logo" aria-label="SSA Trans Logistic home">
+      <i><svg viewBox="0 0 24 24"><path d="M3 17l9-11 9 11"/></svg></i>
+      <span>SSA Trans<small>Logistic</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#fleet">Fleet</a>
+      <a href="index.html#process">Process</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn" href="contact.html">Get a quote <span class="dot">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <span class="eyebrow reveal">Contact</span>
+    <h1 class="reveal" style="--d:.08s">Tell us what <span class="accent">you need to move.</span></h1>
+    <p class="reveal" style="--d:.16s">Send your query and we'll reply with a quote based on distance and weight. Please book at least 2 days before pickup.</p>
+  </section>
+
+  <section class="contact-section">
+    <div class="contact-grid">
+
+      <!-- EDIT: phone number and email below (also change fallbackEmail in js/config.js) -->
+      <aside class="info-card reveal left">
+        <div class="row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><small>Location</small><b>Hyderabad, Telangana</b></div>
+        </div>
+        <div class="row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div>
+          <div><small>Phone</small><b><a href="tel:+910000000000">+91 00000 00000</a></b></div>
+        </div>
+        <div class="row">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><small>Email</small><b><a href="mailto:info@ssatranslogistic.com">info@ssatranslogistic.com</a></b></div>
+        </div>
+        <div class="row">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><small>Booking</small><b>Minimum 2 days before</b></div>
+        </div>
+        <div class="row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-9 4 6 3-4 6 7z"/></svg></div>
+          <div><small>Capacity</small><b>8.5 Ton · Hub to hub</b></div>
+        </div>
+      </aside>
+
+      <div class="form-card reveal right">
+        <form id="queryForm" novalidate>
+          <div class="field"><label for="name">Full name *</label><input id="name" name="name" required placeholder="Your name"></div>
+          <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" required placeholder="+91"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com"></div>
+          <div class="field"><label for="company">Company / Hub</label><input id="company" name="company" placeholder="Company name"></div>
+          <div class="field"><label for="pickup">Pickup location *</label><input id="pickup" name="pickup" required placeholder="e.g. Hyderabad"></div>
+          <div class="field"><label for="drop">Drop location *</label><input id="drop" name="drop" required placeholder="Destination hub"></div>
+          <div class="field"><label for="weight">Approx. weight (tons)</label><input id="weight" name="weight" type="number" step="0.1" min="0" max="8.5" placeholder="Up to 8.5"></div>
+          <div class="field"><label for="date">Pickup date (min. 2 days ahead)</label><input id="date" name="date" type="date"></div>
+          <div class="field full">
+            <label for="item">Type of bulk item</label>
+            <select id="item" name="item">
+              <option value="">Select…</option>
+              <option>Construction material</option>
+              <option>Industrial goods</option>
+              <option>Packaged bulk cargo</option>
+              <option>Machinery / equipment</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field full"><label for="message">Your query *</label><textarea id="message" name="message" required placeholder="Tell us about your load…"></textarea></div>
+          <div class="status" id="status" role="status"></div>
+          <div class="form-note">Price depends on distance and weight. All expenses are covered in your quote.</div>
+          <div><button class="btn" type="submit" id="submitBtn">Send query <span class="dot">→</span></button></div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="copy">
+      <span>© <span id="yr"></span> SSA Trans Logistic. All rights reserved.</span>
+      <a href="index.html">← Back to home</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

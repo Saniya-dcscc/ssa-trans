@@ -1,0 +1,92 @@
+/* HERO — home page: scroll-driven crane + truck + sliding info panel (animated by js/main.js) */
+.hero-wrap{position:relative;height:420vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;--tw:min(46vw,620px);--B:7vh;background:radial-gradient(120% 70% at 50% 0%,#101a30 0%,var(--bg-canvas) 62%)}
+.glow{position:absolute;left:50%;top:38%;width:70vw;height:50vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(229,193,88,.13),transparent);pointer-events:none}
+.skyline{position:absolute;left:0;right:0;bottom:calc(var(--B) - 1px);height:36vh;opacity:.9;pointer-events:none}
+.skyline svg{width:100%;height:100%}
+.ground{position:absolute;left:0;right:0;bottom:var(--B);height:1px;background:linear-gradient(90deg,transparent,rgba(229,193,88,.5),transparent)}
+.crane{position:absolute;right:7vw;top:0;bottom:0;width:54px}
+.crane svg{width:100%;height:100%}
+.truck{position:absolute;left:50%;bottom:var(--B);width:var(--tw);margin-left:calc(var(--tw)/-2);will-change:transform}
+.truck svg{width:100%;height:auto;overflow:visible}
+#cargo{opacity:0;transition:opacity .25s}
+.load{position:absolute;top:0;left:calc(50% - var(--tw)/2 + var(--tw)*230/640);width:calc(var(--tw)*94/640);transform:translateX(-50%);will-change:transform;z-index:3}
+.cable{width:2px;margin:0 auto;background:linear-gradient(#475569,#94A3B8);height:8vh}
+.load svg{width:100%;height:auto}
+
+/* The page's only <h1>: hidden on desktop (the animation tells the story), visible on mobile */
+.hero-title{position:absolute;left:var(--pad);top:96px;z-index:2;max-width:420px;opacity:0;pointer-events:none}
+.hero-title h1 small{display:block;font-size:.4em;font-weight:600;color:var(--text-body);letter-spacing:0}
+
+/* Sliding panel */
+.panel{position:absolute;left:0;right:0;bottom:0;height:46vh;background:var(--bg-card);border-top:1px solid var(--border-subtle);border-radius:28px 28px 0 0;display:flex;flex-direction:column;transform:translateY(100%);will-change:transform;z-index:4}
+.track-view{flex:1;overflow:hidden;position:relative;min-height:0}
+.track{display:flex;align-items:center;gap:6vw;height:100%;padding:0 var(--pad);width:max-content;will-change:transform}
+.slide{flex:none;display:flex;align-items:center;gap:3vw}
+.slide h2{font-size:clamp(22px,2.6vw,38px)}
+.slide h2.narrow{max-width:230px}
+.slide p{font-size:14px;max-width:360px;margin:14px 0 18px}
+.slide-intro{max-width:330px}
+.links{display:flex;gap:22px}
+.link-arrow{font-size:13px;color:var(--text-heading);opacity:.85;transition:color .2s,opacity .2s}
+.link-arrow:hover{color:var(--accent-primary);opacity:1}
+.diagram{width:clamp(200px,24vw,340px)}
+.rule{width:56px;height:1px;background:var(--text-body);opacity:.6;margin-bottom:18px}
+
+/* Slide 2: promise cards */
+.cards{display:flex;gap:14px}
+.card{width:clamp(170px,15vw,230px);height:clamp(150px,19vh,210px);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--border-subtle);background:var(--bg-canvas);transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;color:var(--accent-primary)}
+.card b{display:block;font-family:var(--font-display);font-size:17px;color:var(--text-heading);margin-bottom:4px}
+.card span{font-size:12px;line-height:1.45;display:block}
+.card.light{background:var(--text-heading);border-color:var(--text-heading)}
+.card.light b,.card.light svg{color:var(--bg-canvas)}
+.card.light span{color:#475569}
+.card.gold{background:var(--accent-primary);border-color:var(--accent-primary)}
+.card.gold b,.card.gold span,.card.gold svg{color:var(--cta-text)}
+
+/* Slide 3: chart + stats */
+.stats{display:flex;gap:2.4vw;align-items:stretch}
+.stat{padding-left:2vw;border-left:1px solid var(--border-subtle)}
+.stat strong{font-family:var(--font-display);font-size:clamp(30px,3.6vw,54px);color:var(--text-heading);line-height:1}
+.stat sup{color:var(--badge-metric);margin-left:2px}
+.stat small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.chart,.route{background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:14px;padding:14px 16px}
+.chart{width:clamp(170px,16vw,230px)}
+.route{width:clamp(200px,20vw,280px)}
+.chart small,.route small{font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.chart small:last-child{display:block;margin-top:8px}
+.route svg{margin:8px 0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:10px}
+.bars i{flex:1;background:#334155;border-radius:2px}
+.bars i:last-child{background:var(--accent-primary)}
+
+/* Slide 4: call to action */
+.cta-slide h2{font-size:clamp(26px,3vw,44px)}
+
+/* Marquee strip */
+.marquee{border-top:1px solid var(--border-subtle);overflow:hidden;white-space:nowrap;padding:10px 0;flex:none}
+.marquee-inner{display:inline-flex;animation:marq 28s linear infinite}
+.marquee span{font-family:var(--font-display);font-weight:900;font-size:clamp(22px,3.6vw,46px);text-transform:uppercase;color:var(--text-heading);display:inline-flex;align-items:center;gap:1.1rem;padding-right:1.1rem;letter-spacing:-.01em}
+.marquee span::after{content:"";width:.5em;height:.5em;border:.12em solid var(--accent-primary);border-radius:50%}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Responsive: below 900px the animation is off and the panel becomes a normal stacked block */
+@media (max-width:899px){
+  .hero-wrap{height:auto}
+  .stage{position:relative;height:auto;min-height:100svh;padding-top:96px;overflow:visible;display:flex;flex-direction:column;--B:0px}
+  .hero-title{position:relative;left:auto;top:auto;opacity:1;pointer-events:auto;padding:0 var(--pad);max-width:none}
+  .hero-title h1{font-size:clamp(34px,9vw,54px)}
+  .truck{position:relative;left:auto;margin:40px auto 0;bottom:auto}
+  .load,.crane,.skyline,.ground{display:none}
+  #cargo{opacity:1}
+  .panel{position:relative;height:auto;transform:none;margin-top:30px}
+  .track-view{overflow:visible}
+  .track{flex-direction:column;align-items:flex-start;width:auto;gap:40px;padding:40px var(--pad)}
+  .slide{flex-direction:column;align-items:flex-start;gap:24px}
+  .cards{flex-direction:column;width:100%}
+  .card{width:100%;height:auto;gap:30px}
+  .stats{flex-wrap:wrap;gap:22px}
+}
+@media (prefers-reduced-motion:reduce){.marquee-inner{animation:none}}
